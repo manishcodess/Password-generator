@@ -1,0 +1,256 @@
+:root {
+  /* Dark theme (default) - softer, less-dominant tones */
+  --bg: #071029; /* deep navy */
+  --bg-2: #081522; /* subtle secondary */
+  --card: #0f1724; /* slightly lighter card */
+  --card-border: rgba(255, 255, 255, 0.04);
+  --text: #e6eef8;
+  --muted: #9fb0c4; /* softer muted text */
+  --subtle: rgba(255, 255, 255, 0.03);
+  --accent: #6b21a8; /* muted purple */
+  --accent-2: #0e7490; /* soft teal */
+  --glass: rgba(255, 255, 255, 0.02);
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    system-ui,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  background: linear-gradient(180deg, var(--bg), var(--bg-2) 70%);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+.app {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 48px);
+}
+.card {
+  width: 100%;
+  max-width: 820px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+.title {
+  margin: 0 0 14px 0;
+  font-size: 28px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+.password-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.password-field {
+  flex: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: inherit;
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 20px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+.btn:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.btn.primary {
+  background: linear-gradient(
+    90deg,
+    rgba(107, 33, 168, 0.95),
+    rgba(14, 116, 144, 0.95)
+  );
+  border: none;
+  color: white;
+  box-shadow: 0 6px 20px rgba(14, 116, 144, 0.12);
+  padding: 10px 16px;
+  font-size: 15px;
+}
+.controls {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.range-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+input[type="range"] {
+  width: 100%;
+}
+.checkboxes {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.checkboxes label {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.meter {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.meter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: calc((var(--score, 0) / 4) * 100%);
+  transition:
+    width 0.35s cubic-bezier(0.2, 0.9, 0.2, 1),
+    background-color 0.2s ease;
+}
+.meter.s-0::after {
+  background: #ff3b30;
+}
+.meter.s-1::after {
+  background: #ff7a00;
+}
+.meter.s-2::after {
+  background: #f59e0b;
+}
+.meter.s-3::after {
+  background: #10b981;
+}
+.meter.s-4::after {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.strength-label {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 90px;
+  text-align: right;
+}
+.foot {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Light theme overrides - minimalist, soft greys and subtle accents */
+:root[data-theme="light"] {
+  --bg: #f7f7f8; /* very light neutral */
+  --card: #ffffff; /* clean white card */
+  --muted: #64748b; /* cool gray text */
+  --accent: #6b21a8; /* muted purple */
+  --accent-2: #0891b2; /* gentle teal */
+  --glass: rgba(2, 6, 23, 0.03);
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] html {
+  background: linear-gradient(180deg, var(--bg), #ffffff 70%);
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .card {
+  background: var(--card);
+  border: 1px solid rgba(2, 6, 23, 0.05);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .password-field {
+  background: rgba(2, 6, 23, 0.03);
+  color: inherit;
+  border: 1px solid rgba(2, 6, 23, 0.06);
+}
+
+:root[data-theme="light"] .btn {
+  border: 1px solid rgba(2, 6, 23, 0.06);
+  color: var(--muted);
+}
+
+:root[data-theme="light"] .btn:hover {
+  border-color: rgba(2, 6, 23, 0.12);
+  color: #071029;
+}
+
+@media (max-width: 520px) {
+  .password-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .actions {
+    justify-content: flex-end;
+  }
+}
